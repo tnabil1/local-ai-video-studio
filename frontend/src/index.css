@@ -1,0 +1,99 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Palette neutre. Toutes les couleurs de l'interface sont définies ici. */
+:root {
+  color-scheme: light;
+  --fond: #ffffff;
+  --lateral: #f9f9f9;
+  --bulle: #f4f4f4;
+  --survol: #ececec;
+  --trait: #e3e3e3;
+  --saisie: #ffffff;
+  --texte: #0d0d0d;
+  --doux: #666666;
+  --plein: #0d0d0d;
+  --sur-plein: #ffffff;
+  --alerte: #b3261e;
+}
+.dark {
+  color-scheme: dark;
+  --fond: #212121;
+  --lateral: #171717;
+  --bulle: #303030;
+  --survol: #2f2f2f;
+  --trait: #3d3d3d;
+  --saisie: #303030;
+  --texte: #ffffff;
+  --doux: #b4b4b4;
+  --plein: #ffffff;
+  --sur-plein: #0d0d0d;
+  --alerte: #f2a29b;
+}
+
+@theme inline {
+  --color-fond: var(--fond);
+  --color-lateral: var(--lateral);
+  --color-bulle: var(--bulle);
+  --color-survol: var(--survol);
+  --color-trait: var(--trait);
+  --color-saisie: var(--saisie);
+  --color-texte: var(--texte);
+  --color-doux: var(--doux);
+  --color-plein: var(--plein);
+  --color-sur-plein: var(--sur-plein);
+  --color-alerte: var(--alerte);
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+}
+
+html, body, #root { height: 100%; }
+body {
+  @apply bg-fond font-sans text-texte antialiased;
+  font-size: 16px;
+  line-height: 1.6;
+  accent-color: var(--texte);
+}
+button, summary, select { cursor: pointer; }
+button:disabled, select:disabled { cursor: not-allowed; }
+@layer base { :focus-visible { outline: 2px solid var(--doux); outline-offset: 2px; } }
+
+@layer components {
+  .champ {
+    @apply w-full rounded-lg border border-trait bg-fond px-3 py-2 text-[15px] text-texte transition-colors
+           placeholder:text-doux hover:border-doux focus:border-doux focus:outline-none;
+  }
+  .etiquette { @apply mb-1.5 block text-sm font-medium; }
+  .aide { @apply text-[13px] leading-snug text-doux; }
+  .bouton {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-sm transition-colors
+           hover:bg-survol disabled:opacity-40 disabled:hover:bg-transparent;
+  }
+  .bouton-bord { @apply border border-trait; }
+  .bouton-icone {
+    @apply inline-flex size-9 shrink-0 items-center justify-center rounded-lg text-doux transition-colors
+           hover:bg-survol hover:text-texte disabled:opacity-40 disabled:hover:bg-transparent;
+  }
+
+  /* Texte mis en forme (Markdown) */
+  .prose-texte > * + * { margin-top: 0.75em; }
+  .prose-texte p { white-space: pre-line; }
+  .prose-texte h1, .prose-texte h2, .prose-texte h3 { font-weight: 600; line-height: 1.35; margin-top: 1.1em; }
+  .prose-texte h1 { font-size: 1.25em; }
+  .prose-texte h2 { font-size: 1.12em; }
+  .prose-texte ul { list-style: disc; padding-left: 1.4em; }
+  .prose-texte ol { list-style: decimal; padding-left: 1.5em; }
+  .prose-texte li + li { margin-top: 0.25em; }
+  .prose-texte a { text-decoration: underline; text-underline-offset: 2px; }
+  .prose-texte code { font-family: ui-monospace, Consolas, monospace; font-size: 0.875em; background: var(--survol); border-radius: 4px; padding: 0.15em 0.35em; }
+  .prose-texte pre { overflow-x: auto; border: 1px solid var(--trait); border-radius: 8px; padding: 0.85em 1em; line-height: 1.5; }
+  .prose-texte pre code { background: none; padding: 0; }
+  .prose-texte blockquote { border-left: 2px solid var(--trait); padding-left: 1em; color: var(--doux); }
+  .prose-texte table { display: block; overflow-x: auto; font-size: 0.93em; }
+  .prose-texte th, .prose-texte td { border-bottom: 1px solid var(--trait); padding: 0.4em 1em 0.4em 0; text-align: left; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
+}

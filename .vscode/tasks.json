@@ -1,0 +1,54 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Studio : backend (rechargement auto)",
+      "type": "shell",
+      "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+      "args": ["-m", "uvicorn", "app.main:app", "--app-dir", "backend", "--host", "127.0.0.1", "--port", "8000",
+               "--reload", "--reload-dir", "backend\\app"],
+      "options": { "cwd": "${workspaceFolder}", "env": { "PYTHONIOENCODING": "utf-8" } },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "panel": "dedicated", "group": "studio" }
+    },
+    {
+      "label": "Studio : interface (rechargement à chaud)",
+      "type": "shell",
+      "command": "npm run dev",
+      "options": { "cwd": "${workspaceFolder}\\frontend" },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "panel": "dedicated", "group": "studio" }
+    },
+    {
+      "label": "Studio : mode développement complet",
+      "dependsOn": ["Studio : backend (rechargement auto)", "Studio : interface (rechargement à chaud)"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Studio : installer les paquets de l'interface (npm install)",
+      "type": "shell",
+      "command": "npm install --no-audit --no-fund",
+      "options": { "cwd": "${workspaceFolder}\\frontend" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Studio : tests du backend",
+      "type": "shell",
+      "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+      "args": ["-B", "-m", "pytest", "-q", "-p", "no:cacheprovider"],
+      "options": { "cwd": "${workspaceFolder}\\backend" },
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "Studio : compiler l'interface (dist)",
+      "type": "shell",
+      "command": "npm run build",
+      "options": { "cwd": "${workspaceFolder}\\frontend" },
+      "group": "build",
+      "problemMatcher": ["$tsc"]
+    }
+  ]
+}

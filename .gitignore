@@ -1,0 +1,26 @@
+# Environnements et dépendances
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env*
+
+# Données locales, vidéos générées, journaux
+data/
+logs/
+*.log
+
+# Rapports bruts (chemins et détails de la machine) : seules les analyses sont publiées
+reports/*
+!reports/*_analyse.md
+
+# Compilation et copies de travail
+frontend/dist/
+frontend/_to_delete/
+_to_delete/
+_ancienne_interface_v05/
+*.tgz
+
+# Poids de modèles
+*.safetensors
